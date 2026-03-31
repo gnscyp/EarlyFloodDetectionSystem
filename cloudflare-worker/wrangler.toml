@@ -1,0 +1,24 @@
+name = "water-sensor-worker"
+main = "src/index.ts"
+compatibility_date = "2025-01-15"
+account_id = "bdcdf28eb27ab5e51d3821a99b011bf9"
+
+# Durable Objects binding
+[durable_objects]
+bindings = [
+  { name = "SENSOR_CONNECTIONS", class_name = "SensorConnectionManager" }
+]
+
+# Durable Objects migrations - Using SQLite for free tier
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SensorConnectionManager"]
+
+# Environment variables (secrets must be set via: wrangler secret put DATABASE_URL)
+[vars]
+
+# Environment for local development
+[env.development]
+
+# Environment for production
+[env.production]

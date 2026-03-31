@@ -1,0 +1,26 @@
+{
+  "name": "water-sensor-worker",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker for Arduino sensor data ingestion and WebSocket broadcasting",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250110.0",
+    "@types/node": "^24.10.1",
+    "drizzle-kit": "^0.31.7",
+    "typescript": "^5.7.3",
+    "wrangler": "^3.91.0"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "drizzle-orm": "^0.44.7"
+  }
+}
